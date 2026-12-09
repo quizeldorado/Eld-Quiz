@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qual é a sua área na Eldorado?</title>
+<style>
+:root{--bg:#f3f5ee;--card:#fff;--ink:#12301f;--mut:#51655a;--g:#1d6b44;--gs:#dcebe1;--am:#e2a21a;--line:#cfd9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c15;--card:#172a1f;--ink:#e9f1ea;--mut:#9db3a4;--g:#5fc08a;--gs:#21392b;--am:#f0b93c;--line:#2c4435;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c15;--card:#172a1f;--ink:#e9f1ea;--mut:#9db3a4;--g:#5fc08a;--gs:#21392b;--am:#f0b93c;--line:#2c4435;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:2rem}h2{font-size:1.45rem}
+p{margin:0 0 14px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.bar{height:8px;background:var(--gs);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--am);width:0;transition:width .25s}
+.cnt{font-size:.85rem;color:var(--mut);margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px;min-height:48px}
+.opt:hover{border-color:var(--g)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.go{background:var(--g);color:#fff;border:0;border-radius:10px;padding:14px 20px;font-weight:600;width:100%;margin-bottom:10px}
+.go.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.fig{width:170px;margin:0 auto 6px}.fig svg{width:100%;height:auto;display:block}
+ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--gs);color:var(--g);border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-weight:600;font-size:.95rem}
+.note{font-size:.85rem;color:var(--mut);margin-top:16px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const FAM={
+F:{n:'Floresta e Campo',e:'🌳',d:'Você gosta de ar livre e de cuidar do que cresce. Aqui estão quem planta, cuida e colhe a floresta que abastece a fábrica.',a:['Silvicultura','Viveiro','Colheita Celulose','Colheita Mista','Estradas','Custo Fixo Florestal','Logística Florestal']},
+L:{n:'Logística e Transporte',e:'🚛',d:'Você gosta de movimento e de fazer as coisas chegarem na hora certa. Aqui estão quem planeja e acompanha cada carga.',a:['Logística','Operação Transporte','Expedição','Torre de Controle','Custo Fixo EB Log']},
+I:{n:'Indústria e Fábrica',e:'🏭',d:'Você gosta de ver tudo funcionando na prática. Aqui estão quem transforma madeira em celulose e energia.',a:['Ger. Geral Fábrica','Linha de Fibras','Preparo de Cavacos','Recebimento de Madeira e Resíduos','Recuperação e Energia','Secagem e Enfardamento','Biomassa Industrial','Biomassa e Águas']},
+M:{n:'Manutenção e Engenharia',e:'🔧',d:'Você gosta de construir, consertar e melhorar. Aqui estão quem mantém as máquinas rodando e projeta o que vem pela frente.',a:['Manutenção','Engenharia','Gestão de Ativos Industriais','Obras']},
+S:{n:'Segurança e Sustentabilidade',e:'🦺',d:'Você se preocupa com as pessoas e com o planeta. Aqui estão quem cuida para que tudo seja feito de forma segura e responsável.',a:['Segurança do Trabalho','Sustentabilidade']},
+T:{n:'Tecnologia',e:'💻',d:'Você gosta de lógica e de criar soluções. Aqui estão quem cuida dos sistemas e das ideias novas da empresa.',a:['Sistemas','Tecnologia e Inovação']},
+G:{n:'Finanças e Gestão',e:'💰',d:'Você gosta de organização, números e planejamento. Aqui estão quem cuida do dinheiro, dos contratos e dos resultados.',a:['Controladoria, Contábil e Fiscal','Tesouraria e Financeiro','Negócios','Suprimentos','Serviços Administrativos','Serviços Compartilhados','Planejamento e Competitividade','Integridade']},
+P:{n:'Pessoas e Comunicação',e:'🤝',d:'Você gosta de gente e de comunicar. Aqui estão quem cuida de atrair, desenvolver e conectar as pessoas da empresa.',a:['Atração e Seleção','Comunicação Interna','Operações de RH','Remuneração, Benefícios e Analytics','Treinamento Industrial','Diretoria de RH']}
+};
+const Q=[
+['Você ganhou um dia livre e ninguém espera nada de você. Como seria o seu dia ideal?',[['Sair cedo, sentir o ar fresco e andar sem pressa','F'],['Mexer em alguma coisa até entender como funciona por dentro','M'],['Ficar absorvido num jogo ou projeto cheio de lógica e desafios','T'],['Pegar a estrada e conhecer um lugar novo','L'],['Chamar a galera e juntar todo mundo','P'],['Fazer algo útil por alguém ou pelo bairro','S']]],
+['Seu grupo está perdido no meio de um trabalho. O que você faz?',[['Arregaço as mangas e começo a testar soluções','M'],['Converso com cada um e levanto o ânimo do grupo','P'],['Procuro o erro e monto uma lógica para resolver','T'],['Reviso o que pode dar errado para evitar problemas','S'],['Divido o trabalho em etapas e mantenho o ritmo','I'],['Vejo quem está onde e redireciono o que for preciso','L']]],
+['Quando está sob pressão, qual frase mais descreve você?',[['Fico calmo e descubro a causa do problema','M'],['Já estou pensando no plano B e no caminho mais rápido','L'],['Faço as contas e comparo as opções antes de decidir','G'],['Respiro fundo e espero o tempo certo das coisas','F'],['Procuro padrões para entender o que está acontecendo','T'],['Mantenho o foco no passo a passo e sigo o processo','I']]],
+['Seus amigos dizem que você é o tipo de pessoa que…',[['Se sente em casa em lugares abertos, longe da cidade','F'],['Mantém tudo funcionando com disciplina e constância','I'],['Organiza o dinheiro e os planos da turma','G'],['Está sempre em movimento e cuida dos horários de todos','L'],['Puxa conversa com qualquer um','P'],['Sempre tem uma ideia para consertar tudo','M']]],
+['Qual elogio te deixaria mais feliz?',[['“Você pensou numa saída que ninguém tinha visto.”','T'],['“Com você por perto, todo mundo se sente seguro.”','S'],['“Você mantém tudo funcionando sem parar.”','I'],['“Você tem um olhar estratégico para decidir.”','G'],['“Você faz o grupo se sentir bem.”','P'],['“Você tem paciência e cuida bem do que importa.”','F']]],
+['O que seus colegas diriam que é o seu ponto forte?',[['Percebo riscos antes de todo mundo','S'],['Entendo rápido como as coisas se conectam','T'],['Sou organizado e cuido bem do que é de todos','G'],['Sei ouvir e explicar bem as coisas','P'],['Aprendo fazendo, com a mão na massa','M'],['Tenho senso de direção e de tempo','L']]],
+['Qual desses ritmos combina mais com você?',[['Tranquilo, ao ar livre, com resultado que aparece com o tempo','F'],['Firme e constante, em equipe, sem parar','I'],['Veloz, sempre de olho no relógio','L'],['Vivo, cheio de conversa e troca','P'],['De análise, com tempo para pensar e decidir bem','G'],['Atento, em que cada detalhe conta','S']]],
+['Num filme de aventura, qual personagem você seria?',[['Quem enxerga o mapa inteiro e guia a equipe','L'],['Quem conserta o equipamento no último segundo','M'],['Quem sabe motivar e unir o grupo','P'],['Quem planeja cada passo antes de agir','G'],['Quem conhece a mata e sabe viver na natureza','F'],['Quem descobre o segredo por trás do mistério','T']]],
+['O que mais te incomodaria?',[['Ver a natureza sendo maltratada','F'],['Ver um processo desperdiçando tempo e material','I'],['Ver contas e prazos sem controle','G'],['Ver algo ser feito do jeito mais difícil quando dava para automatizar','T'],['Ver alguém correndo risco sem proteção','S'],['Ver alguma coisa quebrada sem conserto','M']]],
+['Complete: eu me sinto bem quando…',[['tudo está planejado e sob controle','G'],['tudo está fluindo em harmonia','I'],['as pessoas ao meu redor estão bem','P'],['todos estão seguros e protegidos','S'],['cada coisa chega onde deveria na hora certa','L'],['deixo algo funcionando melhor do que encontrei','M']]]
+];
+const FU={
+F:['O que mais te atrai na floresta?',[['Plantar e cuidar das mudas',['Viveiro','Silvicultura']],['Colher com máquinas grandes',['Colheita Celulose','Colheita Mista']],['Abrir e cuidar das estradas',['Estradas']],['Controlar custos e transporte da madeira',['Custo Fixo Florestal','Logística Florestal']]]],
+L:['Qual parte da logística te atrai?',[['Acompanhar tudo de uma sala de controle',['Torre de Controle']],['Coordenar o transporte',['Operação Transporte']],['Despachar e carregar as entregas',['Expedição']],['Planejar rotas e custos',['Logística','Custo Fixo EB Log']]]],
+I:['Qual etapa do processo te chama mais atenção?',[['A madeira chegando e sendo preparada',['Recebimento de Madeira e Resíduos','Preparo de Cavacos']],['A transformação da madeira em fibra',['Linha de Fibras']],['A geração de energia e o reaproveitamento',['Recuperação e Energia','Biomassa Industrial']],['A secagem e os fardos prontos',['Secagem e Enfardamento']],['O tratamento da água',['Biomassa e Águas']],['Cuidar da fábrica como um todo',['Ger. Geral Fábrica']]]],
+M:['O que você prefere fazer?',[['Consertar e manter equipamentos funcionando',['Manutenção']],['Projetar soluções e melhorias',['Engenharia']],['Cuidar da vida útil das máquinas',['Gestão de Ativos Industriais']],['Construir e reformar estruturas',['Obras']]]],
+S:['Com o que você prefere trabalhar?',[['Prevenir acidentes e proteger pessoas',['Segurança do Trabalho']],['Cuidar da natureza e da responsabilidade social',['Sustentabilidade']]]],
+T:['Qual desses te atrai mais?',[['Os sistemas que a empresa usa todo dia',['Sistemas']],['Ideias e tecnologias novas',['Tecnologia e Inovação']]]],
+G:['Qual dessas tarefas combina mais com você?',[['Registrar e conferir as contas',['Controladoria, Contábil e Fiscal']],['Cuidar do caixa e dos investimentos',['Tesouraria e Financeiro']],['Negociar com clientes e fornecedores',['Negócios','Suprimentos']],['Organizar processos e rotinas',['Serviços Administrativos','Serviços Compartilhados']],['Planejar metas e melhorar resultados',['Planejamento e Competitividade']],['Garantir ética e conformidade',['Integridade']]]],
+P:['O que você gostaria de fazer?',[['Encontrar e acolher novos talentos',['Atração e Seleção']],['Contar histórias e comunicar',['Comunicação Interna']],['Cuidar de folha, benefícios e dados',['Operações de RH','Remuneração, Benefícios e Analytics']],['Ensinar e treinar pessoas',['Treinamento Industrial']],['Pensar a estratégia de pessoas',['Diretoria de RH']]]]
+};
+const app=document.getElementById('app');
+const COR={F:['#2f7d4f','#e3c46b'],L:['#d9822b',null],I:['#5b6b78','#f2c230'],M:['#2a6fb0','#e8762c'],S:['#e8762c','#f4f4f4'],T:['#6a4fb3',null],G:['#1f3a5f',null],P:['#c2467a',null]};
+const FIG={
+F:'<rect x="96" y="78" width="6" height="26" fill="#8a5a2b"/><circle cx="99" cy="68" r="15" fill="#3f9b5a"/>',
+L:'<path d="M90 64V44" stroke="#555" stroke-width="2"/><path d="M90 44l12 5-12 5z" fill="#c33"/><rect x="84" y="82" width="22" height="14" rx="2" fill="#d9822b"/><rect x="106" y="87" width="10" height="9" rx="2" fill="#a85f1c"/><circle cx="93" cy="98" r="4" fill="#333"/><circle cx="111" cy="98" r="4" fill="#333"/>',
+I:'<rect x="88" y="72" width="28" height="32" fill="#7d8b97"/><rect x="104" y="56" width="8" height="18" fill="#5b6b78"/><circle cx="108" cy="50" r="5" fill="#cfd6db"/><rect x="92" y="80" width="6" height="6" fill="#f2c230"/><rect x="102" y="80" width="6" height="6" fill="#f2c230"/>',
+M:'<path d="M90 64l16 20" stroke="#8d99a3" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="63" r="6" fill="none" stroke="#8d99a3" stroke-width="4"/>',
+S:'<path d="M90 56l14 5v12c0 9-7 14-14 17-7-3-14-8-14-17V61z" fill="#2f9e5f"/><path d="M83 72l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+T:'<circle cx="56" cy="33" r="4" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="64" cy="33" r="4" fill="none" stroke="#222" stroke-width="1.2"/><rect x="84" y="76" width="30" height="20" rx="2" fill="#2b2f3a"/><rect x="87" y="79" width="24" height="14" fill="#6fd0e8"/><rect x="80" y="96" width="38" height="4" rx="2" fill="#9aa3ad"/>',
+G:'<path d="M60 48l-3 8 3 12 3-12z" fill="#c33"/><rect x="86" y="86" width="8" height="14" fill="#6aa84f"/><rect x="96" y="76" width="8" height="24" fill="#6aa84f"/><rect x="106" y="64" width="8" height="36" fill="#6aa84f"/><path d="M84 100h32" stroke="#555" stroke-width="2"/>',
+P:'<ellipse cx="98" cy="46" rx="17" ry="11" fill="#fff" stroke="#c2467a" stroke-width="2"/><circle cx="91" cy="46" r="2" fill="#c2467a"/><circle cx="98" cy="46" r="2" fill="#c2467a"/><circle cx="105" cy="46" r="2" fill="#c2467a"/>'
+};
+function draw(f){const c=COR[f][0],h=COR[f][1];
+return '<svg viewBox="0 0 120 112" role="img" aria-label="Personagem do perfil '+FAM[f].n+'">'
++'<rect x="48" y="82" width="10" height="22" rx="3" fill="#35506b"/><rect x="62" y="82" width="10" height="22" rx="3" fill="#35506b"/>'
++'<path d="M44 54l-9 16M76 54l14 10" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>'
++'<rect x="44" y="48" width="32" height="38" rx="9" fill="'+c+'"/>'
++'<circle cx="60" cy="34" r="12" fill="#f1c27d"/><circle cx="56" cy="33" r="1.6" fill="#222"/><circle cx="64" cy="33" r="1.6" fill="#222"/><path d="M55 39q5 4 10 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
++(h?'<path d="M47 31a13 13 0 0 1 26 0z" fill="'+h+'"/><rect x="43" y="30" width="34" height="4" rx="2" fill="'+h+'"/>':'<path d="M48 31a12 12 0 0 1 24 0c-6-5-18-5-24 0z" fill="#3a2a1f"/>')
++FIG[f]+'</svg>'}
+let mode,qi,score,last,fam,tie;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function clear(){app.replaceChildren();window.scrollTo(0,0)}
+function start(){
+ clear();
+ const c=el('div','card');
+ c.append(el('h1',null,'Qual é a sua área na Eldorado?'),el('p','mut','Responda 10 perguntas rápidas e descubra qual turma da empresa combina com você. Não existe resposta certa: escolha a que mais parece com você.'),el('p',null,'Você está em qual nível?'));
+ const a=el('button','go','Ensino fundamental'),b=el('button','go alt','Faculdade');
+ a.onclick=()=>begin('f');b.onclick=()=>begin('s');
+ c.append(a,b,el('p','note','Este quiz não pede nome nem guarda nenhuma resposta.'));
+ app.append(c);
+}
+function begin(m){mode=m;qi=0;score={};last={};fam=null;ask()}
+function bar(n,t){const w=el('div'),b=el('div','bar'),i=el('i');i.style.width=(n/t*100)+'%';b.append(i);w.append(b,el('div','cnt','Pergunta '+n+' de '+t));return w}
+function ask(){
+ clear();const c=el('div','card'),q=Q[qi];
+ c.append(bar(qi+1,Q.length),el('h2',null,q[0]));
+ shuffle(q[1]).forEach(o=>{const b=el('button','opt',o[0]);b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;last[o[1]]=qi;qi++;qi<Q.length?ask():decide()};c.append(b)});
+ app.append(c);
+}
+function decide(){
+ const k=Object.keys(score).sort((a,b)=>score[b]-score[a]||last[b]-last[a]);
+ fam=k[0];tie=k[1]&&score[k[1]]===score[k[0]]?k[1]:null;
+ mode==='s'?follow():result(null);
+}
+function follow(){
+ clear();const c=el('div','card'),f=FU[fam];
+ c.append(el('p','mut','Seu perfil: '+FAM[fam].n),el('h2',null,f[0]));
+ f[1].forEach(o=>{const b=el('button','opt',o[0]);b.onclick=()=>result(o[1]);c.append(b)});
+ app.append(c);
+}
+function result(areas){
+ clear();const F=FAM[fam],c=el('div','card');
+ const g=el('div','fig');g.innerHTML=draw(fam);c.append(g,el('p','mut','Seu perfil é'),el('h1',null,F.n),el('p',null,F.d));
+ if(tie)c.append(el('p','mut','Você também combina com '+FAM[tie].n+'.'));
+ if(areas){c.append(el('p',null,'Áreas da Eldorado que combinam com você:'));const w=el('div');areas.forEach(a=>w.append(el('span','tag',a)));c.append(w)}
+ else{c.append(el('p',null,'Na Eldorado, essa turma trabalha em:'));const u=el('ul');F.a.forEach(a=>u.append(el('li',null,a)));c.append(u)}
+ const r=el('button','go','Refazer o quiz');r.onclick=start;c.append(r);
+ app.append(c);
+}
+start();
+</script>
+</body>
+</html>
