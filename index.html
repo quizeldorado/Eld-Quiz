@@ -4,32 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qual é a sua área na Eldorado?</title>
-<style>
-:root{--bg:#f3f5ee;--card:#fff;--ink:#12301f;--mut:#51655a;--g:#1d6b44;--gs:#dcebe1;--am:#e2a21a;--line:#cfd9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c15;--card:#172a1f;--ink:#e9f1ea;--mut:#9db3a4;--g:#5fc08a;--gs:#21392b;--am:#f0b93c;--line:#2c4435;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1c15;--card:#172a1f;--ink:#e9f1ea;--mut:#9db3a4;--g:#5fc08a;--gs:#21392b;--am:#f0b93c;--line:#2c4435;color-scheme:dark}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#f4f1e6;--card:#fff;--ink:#0d2b1e;--mut:#5a6b61;--g:#0a5c3a;--gd:#06402a;--au:#f2b705;--line:#e3e0d2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 12px}
-h1{font-size:2rem}h2{font-size:1.45rem}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#dfe9d9,transparent),var(--bg);color:var(--ink);font:300 17px/1.55 Poppins,system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+.brand{display:flex;align-items:center;gap:10px;margin:4px 4px 16px;font-weight:700;letter-spacing:.02em;color:var(--g)}
+.brand img{height:42px}
+.brand span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--au);margin-right:8px;box-shadow:0 0 0 3px #f2b70533}
+h1,h2{margin:0 0 12px;line-height:1.2;font-weight:300}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--g);background:linear-gradient(transparent 62%,#f2b70580 62%)}
+h2{font-size:1.4rem}h2 b{font-weight:700;color:var(--g)}
 p{margin:0 0 14px}.mut{color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.bar{height:8px;background:var(--gs);border-radius:99px;overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;background:var(--am);width:0;transition:width .25s}
-.cnt{font-size:.85rem;color:var(--mut);margin-bottom:16px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:0 14px 40px -18px #06402a66;border:1px solid var(--line);border-top:6px solid var(--g);animation:up .35s ease both}
+.res{text-align:center}
+.bar{height:10px;background:#e9efe6;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--au));border-radius:99px;transition:width .3s}
+.cnt{font-size:.78rem;font-weight:600;color:var(--mut);margin-bottom:18px;letter-spacing:.06em;text-transform:uppercase}
 button{font:inherit;color:inherit;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px;min-height:48px}
-.opt:hover{border-color:var(--g)}
-.opt:focus-visible,.go:focus-visible{outline:3px solid var(--am);outline-offset:2px}
-.go{background:var(--g);color:#fff;border:0;border-radius:10px;padding:14px 20px;font-weight:600;width:100%;margin-bottom:10px}
-.go.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
-.fig{width:170px;margin:0 auto 6px}.fig svg{width:100%;height:auto;display:block}
-ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:4px}
-.tag{display:inline-block;background:var(--gs);color:var(--g);border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-weight:600;font-size:.95rem}
-.note{font-size:.85rem;color:var(--mut);margin-top:16px}
-</style>
+.opt{display:block;width:100%;text-align:left;background:#faf8f0;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:52px;font-weight:400;transition:.15s}
+.opt:hover,.opt:active{border-color:var(--au);background:#fff;transform:translateY(-2px);box-shadow:0 8px 18px -10px #06402a88}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.go{background:linear-gradient(180deg,var(--g),var(--gd));color:#fff;border:0;border-radius:16px;padding:15px 20px;font-weight:600;width:100%;margin-bottom:10px;box-shadow:0 8px 18px -8px #06402a}
+.go.alt{background:#fff;color:var(--g);border:2px solid var(--g);box-shadow:none}
+.fig{position:relative;width:240px;margin:0 auto 8px}
+.fig::before{content:"";position:absolute;inset:8% 4% 2%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff3c4,#f2b70555 58%,transparent 72%)}
+.fig svg{position:relative;width:100%;height:auto;display:block}
+ul{padding-left:20px;margin:0 0 16px;text-align:left}li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:6px 14px;margin:0 6px 8px 0;font-weight:600;font-size:.9rem}
+.note{font-size:.8rem;color:var(--mut);margin-top:16px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.opt,.bar i{transition:none}}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -45,15 +50,15 @@ G:{n:'Finanças e Gestão',e:'💰',d:'Você gosta de organização, números e 
 P:{n:'Pessoas e Comunicação',e:'🤝',d:'Você gosta de gente e de comunicar. Aqui estão quem cuida de atrair, desenvolver e conectar as pessoas da empresa.',a:['Atração e Seleção','Comunicação Interna','Operações de RH','Remuneração, Benefícios e Analytics','Treinamento Industrial','Diretoria de RH']}
 };
 const Q=[
-['Você ganhou um dia livre e ninguém espera nada de você. Como seria o seu dia ideal?',[['Sair cedo, sentir o ar fresco e andar sem pressa','F'],['Mexer em alguma coisa até entender como funciona por dentro','M'],['Ficar absorvido num jogo ou projeto cheio de lógica e desafios','T'],['Pegar a estrada e conhecer um lugar novo','L'],['Chamar a galera e juntar todo mundo','P'],['Fazer algo útil por alguém ou pelo bairro','S']]],
+['Você ganhou um dia livre. Como seria o seu dia ideal?',[['Chamar a galera e juntar todo mundo','P'],['Sentir o ar fresco e andar sem pressa','F'],['Mexer em alguma coisa até entender como funciona','M'],['Fazer algo útil por alguém ou pelo bairro','S'],['Pegar a estrada ou conhecer um lugar novo','L'],['Ficar absorvido num jogo ou projeto cheio de desafios','T']]],
 ['Seu grupo está perdido no meio de um trabalho. O que você faz?',[['Arregaço as mangas e começo a testar soluções','M'],['Converso com cada um e levanto o ânimo do grupo','P'],['Procuro o erro e monto uma lógica para resolver','T'],['Reviso o que pode dar errado para evitar problemas','S'],['Divido o trabalho em etapas e mantenho o ritmo','I'],['Vejo quem está onde e redireciono o que for preciso','L']]],
 ['Quando está sob pressão, qual frase mais descreve você?',[['Fico calmo e descubro a causa do problema','M'],['Já estou pensando no plano B e no caminho mais rápido','L'],['Faço as contas e comparo as opções antes de decidir','G'],['Respiro fundo e espero o tempo certo das coisas','F'],['Procuro padrões para entender o que está acontecendo','T'],['Mantenho o foco no passo a passo e sigo o processo','I']]],
-['Seus amigos dizem que você é o tipo de pessoa que…',[['Se sente em casa em lugares abertos, longe da cidade','F'],['Mantém tudo funcionando com disciplina e constância','I'],['Organiza o dinheiro e os planos da turma','G'],['Está sempre em movimento e cuida dos horários de todos','L'],['Puxa conversa com qualquer um','P'],['Sempre tem uma ideia para consertar tudo','M']]],
-['Qual elogio te deixaria mais feliz?',[['“Você pensou numa saída que ninguém tinha visto.”','T'],['“Com você por perto, todo mundo se sente seguro.”','S'],['“Você mantém tudo funcionando sem parar.”','I'],['“Você tem um olhar estratégico para decidir.”','G'],['“Você faz o grupo se sentir bem.”','P'],['“Você tem paciência e cuida bem do que importa.”','F']]],
+['Seus amigos dizem que você é o tipo de pessoa que…',[['Se sente em casa em lugares abertos, longe da cidade','F'],['Mantém tudo funcionando com disciplina e constância','I'],['Organiza o dinheiro e os planos da turma','G'],['Está sempre em movimento e inventando coisas novas','L'],['Puxa conversa com qualquer um','P'],['Sempre tem uma ideia para ajeitar tudo','M']]],
+['Qual elogio te deixaria mais feliz?',[['“Você tem facilidade para unir pessoas em torno de um objetivo.”','P'],['“Você enxerga oportunidades onde ninguém mais vê.”','G'],['“É impressionante como você faz as coisas acontecerem.”','I'],['“Você percebe detalhes que fazem toda a diferença.”','S'],['“Sua criatividade sempre traz novas possibilidades.”','T'],['“As pessoas sabem que podem contar com você em qualquer situação.”','F']]],
 ['O que seus colegas diriam que é o seu ponto forte?',[['Percebo riscos antes de todo mundo','S'],['Entendo rápido como as coisas se conectam','T'],['Sou organizado e cuido bem do que é de todos','G'],['Sei ouvir e explicar bem as coisas','P'],['Aprendo fazendo, com a mão na massa','M'],['Tenho senso de direção e de tempo','L']]],
-['Qual desses ritmos combina mais com você?',[['Tranquilo, ao ar livre, com resultado que aparece com o tempo','F'],['Firme e constante, em equipe, sem parar','I'],['Veloz, sempre de olho no relógio','L'],['Vivo, cheio de conversa e troca','P'],['De análise, com tempo para pensar e decidir bem','G'],['Atento, em que cada detalhe conta','S']]],
-['Num filme de aventura, qual personagem você seria?',[['Quem enxerga o mapa inteiro e guia a equipe','L'],['Quem conserta o equipamento no último segundo','M'],['Quem sabe motivar e unir o grupo','P'],['Quem planeja cada passo antes de agir','G'],['Quem conhece a mata e sabe viver na natureza','F'],['Quem descobre o segredo por trás do mistério','T']]],
-['O que mais te incomodaria?',[['Ver a natureza sendo maltratada','F'],['Ver um processo desperdiçando tempo e material','I'],['Ver contas e prazos sem controle','G'],['Ver algo ser feito do jeito mais difícil quando dava para automatizar','T'],['Ver alguém correndo risco sem proteção','S'],['Ver alguma coisa quebrada sem conserto','M']]],
+['Qual desses ritmos combina mais com você?',[['Comunicativo, gosto de trocar ideias e estar perto das pessoas.','P'],['Constante, prefiro respeitar meu tempo e construir bons resultados.','F'],['Dinâmico, gosto de agilidade e de resolver tudo sem enrolação.','L'],['Estratégico, gosto de analisar cenários antes de tomar decisões.','G'],['Colaborativo, acredito que juntos chegamos mais longe.','I'],['Atento, em que cada detalhe conta','S']]],
+['Num filme de aventura, qual personagem você seria?',[['Quem antecipa os desafios e sempre tem um plano.','G'],['Quem tem curiosidade para desvendar até os mistérios mais difíceis.','T'],['Quem encontra soluções criativas quando tudo parece dar errado.','M'],['Quem mantém o grupo unido e não deixa ninguém para trás.','P'],['Quem enxerga além do óbvio e encontra o melhor caminho.','L'],['Quem conhece o terreno e sabe aproveitar cada recurso disponível.','F']]],
+['O que mais te incomodaria?',[['Ver alguém deixando a segurança de lado para ganhar tempo.','S'],['Perceber que uma tarefa poderia ser muito mais simples e eficiente.','T'],['Ver recursos naturais sendo desperdiçados.','F'],['Trabalhar sem organização e perder o controle dos resultados.','G'],['Ver um problema se repetindo por falta de uma solução definitiva.','M'],['Perceber que tempo e recursos estão sendo desperdiçados por falta de planejamento.','I']]],
 ['Complete: eu me sinto bem quando…',[['tudo está planejado e sob controle','G'],['tudo está fluindo em harmonia','I'],['as pessoas ao meu redor estão bem','P'],['todos estão seguros e protegidos','S'],['cada coisa chega onde deveria na hora certa','L'],['deixo algo funcionando melhor do que encontrei','M']]]
 ];
 const FU={
@@ -67,50 +72,58 @@ G:['Qual dessas tarefas combina mais com você?',[['Registrar e conferir as cont
 P:['O que você gostaria de fazer?',[['Encontrar e acolher novos talentos',['Atração e Seleção']],['Contar histórias e comunicar',['Comunicação Interna']],['Cuidar de folha, benefícios e dados',['Operações de RH','Remuneração, Benefícios e Analytics']],['Ensinar e treinar pessoas',['Treinamento Industrial']],['Pensar a estratégia de pessoas',['Diretoria de RH']]]]
 };
 const app=document.getElementById('app');
-const COR={F:['#2f7d4f','#e3c46b'],L:['#d9822b',null],I:['#5b6b78','#f2c230'],M:['#2a6fb0','#e8762c'],S:['#e8762c','#f4f4f4'],T:['#6a4fb3',null],G:['#1f3a5f',null],P:['#c2467a',null]};
+const EMP=['dia ideal','perdido','sob pressão','tipo de pessoa','elogio','ponto forte','ritmos','personagem','incomodaria','me sinto bem'];
+function hd(t,k){const h=el('h2');h.innerHTML=t.replace(k,'<b>$&</b>');return h}
+function brand(){const d=el('div','brand');d.innerHTML='<img src="logo.png" alt="Eldorado Brasil" onerror="this.remove()" onload="this.nextSibling.remove()"><span>Eldorado Brasil</span>';return d}
+function h1s(){const h=el('h1');h.innerHTML='Qual é a sua <em>área</em> na Eldorado?';return h}
+const COR={F:['#2f7d4f','#e3c46b','#3f9b5a'],L:['#e8872b',null,'#e8872b'],I:['#5b7a99','#f2c230','#8896a3'],M:['#2a6fb0','#e8762c','#9aa6b2'],S:['#f08a24','#f4f4f4','#2f9e5f'],T:['#6a4fb3',null,'#3a3f4c'],G:['#1f3a5f',null,'#5fae4a'],P:['#c2467a',null,'#c2467a']};
+function sh(h,p){return'#'+[1,3,5].map(i=>{let v=parseInt(h.substr(i,2),16);v=Math.round(p<0?v*(1+p):v+(255-v)*p);return('0'+v.toString(16)).slice(-2)}).join('')}
+function gr(id,h){return'<radialGradient id="'+id+'" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="'+sh(h,.45)+'"/><stop offset="1" stop-color="'+sh(h,-.25)+'"/></radialGradient>'}
 const FIG={
-F:'<rect x="96" y="78" width="6" height="26" fill="#8a5a2b"/><circle cx="99" cy="68" r="15" fill="#3f9b5a"/>',
-L:'<path d="M90 64V44" stroke="#555" stroke-width="2"/><path d="M90 44l12 5-12 5z" fill="#c33"/><rect x="84" y="82" width="22" height="14" rx="2" fill="#d9822b"/><rect x="106" y="87" width="10" height="9" rx="2" fill="#a85f1c"/><circle cx="93" cy="98" r="4" fill="#333"/><circle cx="111" cy="98" r="4" fill="#333"/>',
-I:'<rect x="88" y="72" width="28" height="32" fill="#7d8b97"/><rect x="104" y="56" width="8" height="18" fill="#5b6b78"/><circle cx="108" cy="50" r="5" fill="#cfd6db"/><rect x="92" y="80" width="6" height="6" fill="#f2c230"/><rect x="102" y="80" width="6" height="6" fill="#f2c230"/>',
-M:'<path d="M90 64l16 20" stroke="#8d99a3" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="63" r="6" fill="none" stroke="#8d99a3" stroke-width="4"/>',
-S:'<path d="M90 56l14 5v12c0 9-7 14-14 17-7-3-14-8-14-17V61z" fill="#2f9e5f"/><path d="M83 72l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-T:'<circle cx="56" cy="33" r="4" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="64" cy="33" r="4" fill="none" stroke="#222" stroke-width="1.2"/><rect x="84" y="76" width="30" height="20" rx="2" fill="#2b2f3a"/><rect x="87" y="79" width="24" height="14" fill="#6fd0e8"/><rect x="80" y="96" width="38" height="4" rx="2" fill="#9aa3ad"/>',
-G:'<path d="M60 48l-3 8 3 12 3-12z" fill="#c33"/><rect x="86" y="86" width="8" height="14" fill="#6aa84f"/><rect x="96" y="76" width="8" height="24" fill="#6aa84f"/><rect x="106" y="64" width="8" height="36" fill="#6aa84f"/><path d="M84 100h32" stroke="#555" stroke-width="2"/>',
-P:'<ellipse cx="98" cy="46" rx="17" ry="11" fill="#fff" stroke="#c2467a" stroke-width="2"/><circle cx="91" cy="46" r="2" fill="#c2467a"/><circle cx="98" cy="46" r="2" fill="#c2467a"/><circle cx="105" cy="46" r="2" fill="#c2467a"/>'
+F:'<rect x="133" y="104" width="9" height="30" rx="3" fill="#8a5a2b"/><circle cx="137" cy="92" r="19" fill="url(#x)"/><circle cx="123" cy="104" r="12" fill="url(#x)"/><circle cx="151" cy="104" r="12" fill="url(#x)"/><ellipse cx="131" cy="84" rx="6" ry="3" fill="#fff" opacity=".25"/>',
+L:'<path d="M130 84c-8-9-12-13-12-18a12 12 0 0 1 24 0c0 5-4 9-12 18z" fill="#e53935"/><circle cx="130" cy="66" r="5" fill="#fff"/><rect x="112" y="108" width="34" height="22" rx="4" fill="url(#x)"/><rect x="146" y="114" width="12" height="16" rx="3" fill="#b8651a"/><rect x="149" y="117" width="7" height="6" rx="1.5" fill="#bfe6f5"/><circle cx="124" cy="132" r="6" fill="#2b2b2b"/><circle cx="150" cy="132" r="6" fill="#2b2b2b"/>',
+I:'<rect x="114" y="94" width="38" height="40" rx="4" fill="url(#x)"/><rect x="138" y="72" width="11" height="24" rx="2" fill="url(#x)"/><circle cx="146" cy="64" r="6" fill="#fff" opacity=".8"/><circle cx="153" cy="55" r="5" fill="#fff" opacity=".6"/><rect x="120" y="102" width="9" height="9" rx="1.5" fill="#f2c230"/><rect x="136" y="102" width="9" height="9" rx="1.5" fill="#f2c230"/><rect x="120" y="116" width="9" height="9" rx="1.5" fill="#f2c230"/><rect x="136" y="116" width="9" height="9" rx="1.5" fill="#f2c230"/>',
+M:'<circle cx="138" cy="104" r="17" fill="none" stroke="url(#x)" stroke-width="9" stroke-dasharray="7 5.5"/><circle cx="138" cy="104" r="13" fill="url(#x)"/><circle cx="138" cy="104" r="5" fill="#2a6fb0"/><ellipse cx="133" cy="98" rx="5" ry="3" fill="#fff" opacity=".4"/>',
+S:'<rect x="56" y="84" width="48" height="6" fill="#ffe14d" opacity=".95"/><path d="M134 78l20 8v17c0 14-9 23-20 27-11-4-20-13-20-27V86z" fill="url(#x)"/><path d="M125 103l8 8 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+T:'<circle cx="72" cy="43" r="6" fill="none" stroke="#222" stroke-width="1.6"/><circle cx="88" cy="43" r="6" fill="none" stroke="#222" stroke-width="1.6"/><path d="M78 43h4" stroke="#222" stroke-width="1.6"/><rect x="114" y="120" width="44" height="7" rx="3.5" fill="#9aa3ad"/><rect x="119" y="92" width="34" height="28" rx="4" fill="url(#x)"/><rect x="123" y="96" width="26" height="20" rx="2" fill="#6fd0e8"/><path d="M127 108l5-5 5 4 7-8" stroke="#fff" stroke-width="2" fill="none"/>',
+G:'<path d="M80 62l-5 9 5 22 5-22z" fill="#c33"/><rect x="116" y="112" width="11" height="22" rx="2" fill="url(#x)"/><rect x="130" y="98" width="11" height="36" rx="2" fill="url(#x)"/><rect x="144" y="82" width="11" height="52" rx="2" fill="url(#x)"/><circle cx="138" cy="70" r="9" fill="#f2b705"/><text x="138" y="74" font-size="11" text-anchor="middle" font-weight="800" fill="#7a5a00" font-family="Poppins,sans-serif">$</text>',
+P:'<ellipse cx="132" cy="56" rx="24" ry="15" fill="#fff" stroke="url(#x)" stroke-width="3"/><path d="M120 68l-6 12 15-8z" fill="#fff" stroke="url(#x)" stroke-width="3" stroke-linejoin="round"/><circle cx="123" cy="56" r="3" fill="#c2467a"/><circle cx="132" cy="56" r="3" fill="#c2467a"/><circle cx="141" cy="56" r="3" fill="#c2467a"/>'
 };
-function draw(f){const c=COR[f][0],h=COR[f][1];
-return '<svg viewBox="0 0 120 112" role="img" aria-label="Personagem do perfil '+FAM[f].n+'">'
-+'<rect x="48" y="82" width="10" height="22" rx="3" fill="#35506b"/><rect x="62" y="82" width="10" height="22" rx="3" fill="#35506b"/>'
-+'<path d="M44 54l-9 16M76 54l14 10" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>'
-+'<rect x="44" y="48" width="32" height="38" rx="9" fill="'+c+'"/>'
-+'<circle cx="60" cy="34" r="12" fill="#f1c27d"/><circle cx="56" cy="33" r="1.6" fill="#222"/><circle cx="64" cy="33" r="1.6" fill="#222"/><path d="M55 39q5 4 10 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-+(h?'<path d="M47 31a13 13 0 0 1 26 0z" fill="'+h+'"/><rect x="43" y="30" width="34" height="4" rx="2" fill="'+h+'"/>':'<path d="M48 31a12 12 0 0 1 24 0c-6-5-18-5-24 0z" fill="#3a2a1f"/>')
-+FIG[f]+'</svg>'}
+function draw(f){const c=COR[f][0],h=COR[f][1],x=COR[f][2];
+const body='<ellipse cx="80" cy="140" rx="46" ry="8" fill="#06402a" opacity=".25" filter="url(#bl)"/>'
++'<rect x="62" y="100" width="15" height="33" rx="7" fill="url(#p)"/><rect x="83" y="100" width="15" height="33" rx="7" fill="url(#p)"/><ellipse cx="69" cy="134" rx="11" ry="6" fill="#1b1b1b"/><ellipse cx="91" cy="134" rx="11" ry="6" fill="#1b1b1b"/>'
++'<rect x="42" y="66" width="15" height="34" rx="7" fill="url(#b)"/><circle cx="49" cy="102" r="7.5" fill="url(#s)"/>'
++'<rect x="56" y="60" width="48" height="50" rx="20" fill="url(#b)"/><ellipse cx="69" cy="74" rx="6" ry="11" fill="#fff" opacity=".2"/>'
++'<g transform="rotate(-40 109 68)"><rect x="102" y="64" width="15" height="32" rx="7" fill="url(#b)"/></g><circle cx="127" cy="90" r="7.5" fill="url(#s)"/>'
++'<circle cx="80" cy="40" r="22" fill="url(#s)"/><ellipse cx="72" cy="26" rx="8" ry="4" fill="#fff" opacity=".3"/>'
++'<ellipse cx="72" cy="43" rx="2.6" ry="3.4" fill="#222"/><ellipse cx="88" cy="43" rx="2.6" ry="3.4" fill="#222"/><ellipse cx="66" cy="50" rx="4" ry="2.5" fill="#f08a8a" opacity=".5"/><ellipse cx="94" cy="50" rx="4" ry="2.5" fill="#f08a8a" opacity=".5"/><path d="M74 52q6 6 12 0" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>'
++(h?'<path d="M57 38a23 23 0 0 1 46 0z" fill="url(#h)"/><rect x="52" y="36" width="56" height="7" rx="3.5" fill="url(#h)"/>':'<path d="M58 38a22 22 0 0 1 44 0c-10-10-34-10-44 0z" fill="url(#k)"/>');
+return'<svg viewBox="0 0 160 148" role="img" aria-label="Personagem do perfil '+FAM[f].n+'"><defs><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter>'+gr('s','#f5c9a0')+gr('b',c)+gr('p','#35506b')+gr('k','#4a3326')+gr('x',x)+(h?gr('h',h):'')+'</defs>'+body+FIG[f]+'</svg>'}
 let mode,qi,score,last,fam,tie;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function clear(){app.replaceChildren();window.scrollTo(0,0)}
+function clear(){app.replaceChildren(brand());window.scrollTo(0,0)}
 function start(){
  clear();
  const c=el('div','card');
- c.append(el('h1',null,'Qual é a sua área na Eldorado?'),el('p','mut','Responda 10 perguntas rápidas e descubra qual turma da empresa combina com você. Não existe resposta certa: escolha a que mais parece com você.'),el('p',null,'Você está em qual nível?'));
- const a=el('button','go','Ensino fundamental'),b=el('button','go alt','Faculdade');
- a.onclick=()=>begin('f');b.onclick=()=>begin('s');
- c.append(a,b,el('p','note','Este quiz não pede nome nem guarda nenhuma resposta.'));
+ c.append(h1s(),el('p','mut','Responda 10 perguntas rápidas e descubra qual turma da empresa combina com você. Não existe resposta certa: escolha a que mais parece com você.'),el('p',null,'Você está em qual nível?'));
+ const bs=[['Ensino fundamental','f'],['Ensino médio','m'],['Curso técnico','t'],['Faculdade','s']].map(x=>{const b=el('button','go',x[0]);b.onclick=()=>begin(x[1]);return b});
+ 
+ c.append(...bs,el('p','note','Este quiz não pede nome nem guarda nenhuma resposta.'));
  app.append(c);
 }
 function begin(m){mode=m;qi=0;score={};last={};fam=null;ask()}
 function bar(n,t){const w=el('div'),b=el('div','bar'),i=el('i');i.style.width=(n/t*100)+'%';b.append(i);w.append(b,el('div','cnt','Pergunta '+n+' de '+t));return w}
 function ask(){
  clear();const c=el('div','card'),q=Q[qi];
- c.append(bar(qi+1,Q.length),el('h2',null,q[0]));
+ c.append(bar(qi+1,Q.length),hd(q[0],EMP[qi]));
  shuffle(q[1]).forEach(o=>{const b=el('button','opt',o[0]);b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;last[o[1]]=qi;qi++;qi<Q.length?ask():decide()};c.append(b)});
  app.append(c);
 }
 function decide(){
  const k=Object.keys(score).sort((a,b)=>score[b]-score[a]||last[b]-last[a]);
  fam=k[0];tie=k[1]&&score[k[1]]===score[k[0]]?k[1]:null;
- mode==='s'?follow():result(null);
+ mode==='s'||mode==='t'?follow():result(null);
 }
 function follow(){
  clear();const c=el('div','card'),f=FU[fam];
@@ -119,7 +132,7 @@ function follow(){
  app.append(c);
 }
 function result(areas){
- clear();const F=FAM[fam],c=el('div','card');
+ clear();const F=FAM[fam],c=el('div','card res');
  const g=el('div','fig');g.innerHTML=draw(fam);c.append(g,el('p','mut','Seu perfil é'),el('h1',null,F.n),el('p',null,F.d));
  if(tie)c.append(el('p','mut','Você também combina com '+FAM[tie].n+'.'));
  if(areas){c.append(el('p',null,'Áreas da Eldorado que combinam com você:'));const w=el('div');areas.forEach(a=>w.append(el('span','tag',a)));c.append(w)}
