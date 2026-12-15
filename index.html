@@ -29,6 +29,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go.alt{background:#fff;color:var(--g);border:2px solid var(--g);box-shadow:none}
 .top{display:flex;justify-content:center;padding:22px 16px 6px}
 .top img{height:42px;width:auto;max-width:72%;display:block;background:#fff;padding:11px 30px;border-radius:999px;box-sizing:content-box;box-shadow:0 12px 30px -12px #000a,0 0 0 4px #f2b70566}
+.pill{display:table;margin:0 auto 10px;background:linear-gradient(180deg,var(--g),var(--gd));color:#fff;font-weight:600;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:99px;box-shadow:0 6px 14px -6px #00422a}
+h1.prof{display:table;margin:0 auto 14px;font-size:2.3rem;font-weight:800;color:var(--g);line-height:1.1;background:linear-gradient(transparent 62%,#f2b70599 62%);padding:0 8px}
+.also{display:table;max-width:100%;margin:0 auto 16px;padding:9px 14px;border-radius:12px;border:1px solid #f2b70577;background:#f2b70522;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);font-size:.88rem}
+.also b{font-weight:700;color:var(--g)}
 a.go{display:block;text-align:center;text-decoration:none}
 .fig{position:relative;width:240px;margin:0 auto 8px}
 .fig::before{content:"";position:absolute;inset:8% 4% 2%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff3c4,#f2b70555 58%,transparent 72%)}
@@ -123,6 +127,7 @@ let Q=QS.s;
 const EMP=['dia ideal','perdido','sob pressão','tipo de pessoa','elogio','ponto forte','ritmos','personagem','incomodaria','me sinto bem'];
 function hd(t,k){const h=el('h2');h.innerHTML=t.replace(k,'<b>$&</b>');return h}
 function brand(){const d=el('div','brand');d.innerHTML='<img src="'+LOGO+'" alt="Eldorado Brasil">';return d}
+function tieBox(){if(!tie)return'';const t=el('div','also','Você também combina com ');t.append(el('b',null,FAM[tie].n));return t}
 function extras(){const a=[];
 if(LINK_FORMS&&EMAIL_NIVEIS.includes(mode)){const m=el('a','go','Deixar meu e-mail');m.href=LINK_FORMS;m.target='_blank';m.rel='noopener';a.push(m,el('p','note','Opcional. Se você tem menos de 18 anos, peça autorização ao seu responsável antes de informar o e-mail.'))}
 const u=LINK_VIDEO_PERFIL[fam]||LINK_VIDEO;const v=el('a','go','Conheça o dia a dia em '+FAM[fam].n);v.href=u||'#';if(u){v.target='_blank';v.rel='noopener'}else v.onclick=e=>{e.preventDefault();v.textContent='Vídeo em breve!'};a.push(v)
@@ -185,8 +190,8 @@ function follow(){
 }
 function result(areas){
  clear();const F=FAM[fam],c=el('div','card res');
- const g=el('div','fig');g.innerHTML=draw(fam);c.append(g,el('p','mut','Seu perfil é'),el('h1',null,F.n),el('p',null,F.d));
- if(tie)c.append(el('p','mut','Você também combina com '+FAM[tie].n+'.'));
+ const g=el('div','fig');g.innerHTML=draw(fam);c.append(g,el('p','pill','Seu perfil é'),el('h1','prof',F.n),tieBox(),el('p',null,F.d));
+ 
  if(areas){c.append(el('p',null,'Áreas da Eldorado que combinam com você:'));const w=el('div');areas.forEach(a=>w.append(el('span','tag',a)));c.append(w)}
  else{c.append(el('p',null,'Na Eldorado, essa turma trabalha em:'));const u=el('ul');F.a.forEach(a=>u.append(el('li',null,a)));c.append(u)}
  c.append(...extras());const r=el('button','go alt','Refazer o quiz');r.onclick=start;c.append(r);
